@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scientific Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="calculator-card shadow">
+      <!-- header: title + theme toggle -->
+      <div class="calc-header">
+        <div class="calc-title">Calculator</div>
+        <button id="themeToggle" class="theme-btn" onclick="toggleDarkMode()" aria-label="Toggle theme">🌙</button>
+      </div>
+
+      <!-- display -->
+      <div class="screen-wrap">
+        <input id="display" class="screen" type="text" readonly>
+      </div>
+
+      <!-- two-column area: history (top) & buttons (grid) -->
+      <div class="calc-body">
+        <div class="history-panel">
+          <div class="history-header">
+            <span>History</span>
+            <button class="btn btn-sm btn-outline-danger" onclick="clearHistory()">Clear</button>
+          </div>
+          <ul id="history" class="history-list"></ul>
+        </div>
+
+        <div class="buttons-panel">
+          <div class="btn-grid">
+            <!-- row 1 -->
+            <button class="btn sci" onclick="applyFunction('sin')">sin</button>
+            <button class="btn sci" onclick="applyFunction('cos')">cos</button>
+            <button class="btn sci" onclick="applyFunction('tan')">tan</button>
+            <button class="btn op" onclick="applyFunction('sqrt')">√</button>
+
+            <!-- row 2 -->
+            <button class="btn sci" onclick="applyFunction('asin')">sin⁻¹</button>
+            <button class="btn sci" onclick="applyFunction('acos')">cos⁻¹</button>
+            <button class="btn sci" onclick="applyFunction('atan')">tan⁻¹</button>
+            <button class="btn op" onclick="applyFunction('log')">log</button>
+
+            <!-- row 3 -->
+            <button class="btn op" onclick="applyFunction('ln')">ln</button>
+            <button class="btn op" onclick="append('^')">^</button>
+            <button class="btn danger" onclick="clearDisplay()">AC</button>
+            <button class="btn op" onmousedown="startBackspaceTimer(this)" onmouseup="cancelBackspaceTimer(this)" onmouseleave="cancelBackspaceTimer(this)">⌫</button>
+
+            <!-- row 4 -->
+            <button class="btn op warn" onclick="append('/')">/</button>
+            <button class="btn num" onclick="append('7')">7</button>
+            <button class="btn num" onclick="append('8')">8</button>
+            <button class="btn num" onclick="append('9')">9</button>
+
+            <!-- row 5 -->
+            <button class="btn op warn" onclick="append('*')">*</button>
+            <button class="btn num" onclick="append('4')">4</button>
+            <button class="btn num" onclick="append('5')">5</button>
+            <button class="btn num" onclick="append('6')">6</button>
+
+            <!-- row 6 -->
+            <button class="btn op warn" onclick="append('-')">-</button>
+            <button class="btn num" onclick="append('1')">1</button>
+            <button class="btn num" onclick="append('2')">2</button>
+            <button class="btn num" onclick="append('3')">3</button>
+
+            <!-- row 7 -->
+            <button class="btn op warn" onclick="append('+')">+</button>
+            <button class="btn num wide" onclick="append('0')">0</button>
+            <button class="btn num" onclick="append('.')">.</button>
+            <button class="btn equal" onclick="calculate()">=</button>
+          </div>
+        </div>
+      </div> <!-- end calc-body -->
+    </div> <!-- end calculator-card -->
+  </div> <!-- end page-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
